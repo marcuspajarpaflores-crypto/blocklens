@@ -1,11 +1,18 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Draw the floating overlay on top of the game. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
     <!-- Keep the solver alive while the overlay is on. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Required for MediaProjection foreground services on Android 14+. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Optional: vibrate when a new suggestion appears. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
