@@ -5,73 +5,64 @@
     <!-- Draw the floating overlay on top of the game. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-    <!-- Keep the solver alive while the overlay is on. -->
+    <!-- Keep the capture service alive while the overlay is active. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
-    <!-- Required for MediaProjection foreground services on Android 14+. -->
+    <!-- Required for MediaProjection foreground services. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
+    <!-- Notifications for foreground service on newer Android versions. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Optional: vibrate when a new suggestion appears. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:label="BlockLens"
         android:supportsRtl="true"
         android:theme="@style/Theme.BlockLens">
 
         <activity
-            android:name=".ui.MainActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:launchMode="singleTop">
+            android:name=".BoardEditorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PiecePickerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CalibrationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.CalibrationActivity"
-            android:exported="false"
-            android:label="@string/calibrate_title"
-            android:theme="@style/Theme.BlockLens.Transparent" />
-
-        <activity
-            android:name=".ui.PiecePickerActivity"
-            android:exported="false"
-            android:label="@string/pieces_title" />
-
-        <activity
-            android:name=".ui.BoardEditorActivity"
-            android:exported="false"
-            android:label="@string/editor_title" />
-
         <service
-            android:name=".service.CaptureService"
+            android:name=".CaptureService"
+            android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
 
-        <!--
-            The Accessibility Service. This is the ONLY thing that reads the game
-            screen. It never touches the game's files, process or package.
-        -->
         <service
-            android:name=".service.BlockLensAccessibilityService"
+            android:name=".BlockLensAccessibilityService"
+            android:enabled="true"
             android:exported="true"
-            android:label="@string/service_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
+
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
     </application>
+
 </manifest>
