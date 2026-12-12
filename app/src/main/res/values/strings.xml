@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BlockLens</string>
+    <string name="service_label">BlockLens screen reader</string>
+    <string name="service_description">Reads the block grid of the game you are playing so BlockLens can suggest where to place your pieces. It only observes the screen; it never taps, types or changes anything in the game.</string>
+    <string name="calibrate_title">Align the grid</string>
+    <string name="pieces_title">Current pieces</string>
+    <string name="editor_title">Edit board</string>
+</resources>
