@@ -1,12 +1,4 @@
-# Builds an installable APK in the cloud, with no computer needed.
-#
-# How to use it (all from a phone browser):
-#   1. Create a free GitHub account at https://github.com/signup
-#   2. Create a new repository, then upload this whole project folder to it
-#      (github.com -> your repo -> "Add file" -> "Upload files").
-#   3. Open the "Actions" tab. The build starts by itself.
-#   4. When it turns green, open the run and download "BlockLens-debug-apk"
-#      from the "Artifacts" section. Unzip it and install the .apk.
+
 name: Build APK
 
 on:
@@ -28,6 +20,14 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
